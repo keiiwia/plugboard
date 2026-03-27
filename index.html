@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEMON HORSE</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     TITLE SCREEN
+═══════════════════════════════════════════ -->
+<div id="title-screen" class="screen active">
+  <div class="title-plate">
+    <div class="title-sigil">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="68" height="68">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#3a2010" stroke-width="1"/>
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#5a3018" stroke-width="0.5" stroke-dasharray="3 4"/>
+        <path d="M50,12 L53,36 L78,26 L61,48 L78,70 L53,60 L50,84 L47,60 L22,70 L39,48 L22,26 L47,36 Z"
+              fill="none" stroke="#a03018" stroke-width="1.2" stroke-linejoin="miter"/>
+        <circle cx="50" cy="50" r="4"  fill="#a03018"/>
+        <circle cx="50" cy="50" r="7"  fill="none" stroke="#6a2010" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="title-rule"></div>
+    <div class="title-main">Demon Horse</div>
+    <div class="title-sub">Possession Protocol &mdash; Telephonic Interface</div>
+    <div class="title-lore">
+      You have taken residence in a horse.<br>
+      Someone is approaching. They are asking questions.<br>
+      You must sound human. You are not.
+    </div>
+    <div class="title-rule"></div>
+    <div class="title-stamp">Classified // Internal Use Only</div>
+    <button class="btn-engage" onclick="goToOnboarding()">Engage Possession</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     ONBOARDING SCREEN
+═══════════════════════════════════════════ -->
+<div id="onboarding-screen" class="screen">
+
+  <div id="ob-text-panel">
+    <div class="panel-stripe"></div>
+    <div class="ob-panel-header">
+      <div class="ob-panel-tag">Field Manual</div>
+      <div class="ob-panel-line"></div>
+      <div class="ob-panel-num" id="ob-panel-num">01 / 04</div>
+    </div>
+    <div id="ob-step-content"><!-- injected by onboarding.js --></div>
+    <div class="ob-footer">
+      <div class="ob-dot active"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-footer-note">Connect to CORPUS to advance</div>
+    </div>
+  </div>
+
+  <div id="ob-demo-panel">
+    <div id="ob-demo-label">Try the board</div>
+    <div id="ob-board">
+      <svg id="ob-cables-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <!-- sockets injected by onboarding.js -->
+    </div>
+    <div id="ob-sentence-out">&mdash;</div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     GAME SCREEN
+═══════════════════════════════════════════ -->
+<div id="game-screen" class="screen">
+
+  <!-- LEFT: status bar + plugboard -->
+  <div id="left-col">
+
+    <div id="status-bar">
+      <div class="status-cell">
+        <div class="status-lbl">Survived</div>
+        <div class="status-val" id="npc-display">#1</div>
+      </div>
+      <div class="status-cell">
+        <div class="status-lbl">Round</div>
+        <div class="status-val" id="round-display">1 / 4</div>
+      </div>
+      <div class="status-cell">
+        <div class="status-lbl">Timer</div>
+        <div class="status-val" id="timer-display">30</div>
+      </div>
+      <div id="health-cell">
+        <div class="status-lbl">Possession Integrity</div>
+        <div id="health-bar-track">
+          <div id="health-bar-fill" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="status-cell">
+        <div class="status-lbl">Suspicion</div>
+        <div class="status-val" id="suspicion-display">0%</div>
+      </div>
+      <button id="serial-btn" onclick="toggleSerial()">// Connect Device</button>
+    </div>
+
+    <div id="plugboard-wrap">
+      <div id="plugboard">
+        <svg id="cables-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <!-- sockets injected by board.js -->
+      </div>
+      <div id="board-label">Select a socket — then select another to connect</div>
+      <div id="connections-list"></div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: portraits + dialogue -->
+  <div id="right-col">
+    <div class="panel-stripe"></div>
+
+    <div id="portrait-zone">
+
+      <!-- NPC portrait (static per NPC) -->
+      <div class="portrait-half" id="portrait-npc-half">
+        <div class="portrait-tag">The Wanderer</div>
+        <div id="npc-suspicion-stripe"></div>
+        <!--
+          TO ADD NPC IMAGE: replace placeholder with:
+          <img class="portrait-img active" id="portrait-npc" src="assets/portraits/npc-wanderer.png" alt="">
+          See assets/portraits/README.md for full instructions.
+        -->
+        <div class="portrait-placeholder">
+          <div class="portrait-placeholder-frame"></div>
+          <div class="portrait-placeholder-label">NPC<br>Portrait</div>
+        </div>
+      </div>
+
+      <!-- Horse portrait (3 suspicion states) -->
+      <div class="portrait-half" id="portrait-horse-half">
+        <div class="portrait-tag">You</div>
+        <!--
+          TO ADD HORSE IMAGES: set src on each img below.
+          See assets/portraits/README.md for thresholds and instructions.
+        -->
+        <img class="portrait-img active" id="horse-normal" src="" alt="" onerror="this.style.display='none'">
+        <img class="portrait-img"        id="horse-semi"   src="" alt="" onerror="this.style.display='none'">
+        <img class="portrait-img"        id="horse-demon"  src="" alt="" onerror="this.style.display='none'">
+
+        <div class="portrait-placeholder" id="horse-placeholder">
+          <div class="portrait-placeholder-frame"></div>
+          <div class="portrait-placeholder-label">Horse<br>Portrait</div>
+        </div>
+
+        <div id="horse-state-badge">Normal</div>
+        <canvas id="glitch-canvas"></canvas>
+      </div>
+
+    </div>
+    <!-- /portrait-zone -->
+
+    <div class="npc-header">
+      <div class="npc-avatar">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+          <circle cx="16" cy="9" r="4.5" fill="none" stroke="#5a4a2a" stroke-width="1.2"/>
+          <path d="M8,29 C8,20 11,18 16,18 C21,18 24,20 24,29"
+                fill="none" stroke="#5a4a2a" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="npc-name" id="npc-name-display">The Wanderer</div>
+        <div class="npc-status" id="npc-status-text">Approaching...</div>
+      </div>
+    </div>
+
+    <div id="dialogue-area"></div>
+
+    <div id="response-area">
+      <div class="response-label">Outgoing Transmission</div>
+      <div id="built-sentence">&mdash;</div>
+      <div class="response-btns">
+        <button class="btn-action clear"  onclick="clearConnections()">Clear</button>
+        <button class="btn-action submit" onclick="submitResponse()">Transmit</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     INTERSTITIAL
+═══════════════════════════════════════════ -->
+<div id="interstitial-screen" class="screen">
+  <div class="interstitial-plate">
+    <div class="interstitial-eyebrow">
+      <span id="interstitial-num">Encounter #2</span>
+      <span class="interstitial-divider">//</span>
+      <span>New Encounter</span>
+    </div>
+    <div class="interstitial-rule"></div>
+    <div class="interstitial-name" id="interstitial-npc-name">The Farmer</div>
+    <div class="interstitial-intro" id="interstitial-intro">Someone is approaching.</div>
+    <div class="interstitial-rule"></div>
+    <div class="interstitial-suspicion-note" id="interstitial-suspicion-note">
+      Suspicion has faded slightly. They don't know what you did back there.
+    </div>
+    <button class="btn-engage" onclick="dismissInterstitial()">Continue</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     GAME OVER
+═══════════════════════════════════════════ -->
+<div id="gameover-screen">
+  <div class="endscreen-plate">
+    <div class="endscreen-glyph">&#x2736;</div>
+    <div class="endscreen-title">Expelled</div>
+    <div class="endscreen-rule"></div>
+    <div class="endscreen-msg" id="gameover-msg">The possession failed.</div>
+    <button class="btn-engage" onclick="location.reload()">Try Again</button>
+  </div>
+</div>
+
+
+<!-- Scripts — order matters: data and state before logic -->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/board.js"></script>
+<script src="js/serial.js"></script>
+<script src="js/onboarding.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>
